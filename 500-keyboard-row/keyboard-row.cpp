@@ -1,19 +1,11 @@
 class Solution {
 public:
-    void fillset(set<char>& row, string str) {
-        for (char c : str)
-            row.insert(c);
-    }
+ 
     vector<string> findWords(vector<string>& words) {
-       
-        set<char> row1; // "qwertyuiop"
-        set<char> row2; //"asdfghjkl"
-        set<char> row3; // "zxcvbnm"
-       
-        fillset(row1, "qwertyuiop");
-        fillset(row2, "asdfghjkl");
-        fillset(row3, "zxcvbnm");
-
+          
+        string row1= "qwertyuiop";
+        string row2= "asdfghjkl";
+    
         vector<string> ans;
 
         for (string str : words) {
@@ -24,10 +16,10 @@ public:
 
                 char ch=tolower(c);
 
-                if (row1.count(ch))  counterA++;
+                if (row1.find(ch)!=string::npos)  counterA++;
 
-                else if(row2.count(ch))  counterB++;
-                
+                else if(row2.find(ch)!=string::npos)  counterB++;
+
                 else counterC++;
             }
             if (counterA == str.size() || counterB == str.size() ||
