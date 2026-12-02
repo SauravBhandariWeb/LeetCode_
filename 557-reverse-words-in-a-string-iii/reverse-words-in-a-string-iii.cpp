@@ -6,8 +6,7 @@ public:
         stringstream ss(s);
         while (ss >> str) {
             reverse(str.begin(), str.end());
-            newstr += str;
-            newstr += ' ';
+            newstr += str+' ';
         }
         newstr.pop_back();
         return newstr;
