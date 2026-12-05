@@ -9,9 +9,9 @@ public:
             head = head->next;
         }
 
-        ListNode dummy(-1);
+        ListNode* dummy = new ListNode(-1);
 
-        ListNode* newans = &dummy;
+        ListNode* newans = dummy;
 
 
         for (int i = 0; i+k <= v.size(); i += k) {
@@ -23,8 +23,9 @@ public:
             newans = newans->next;
         }
 
-       newans->next = nullptr;
+        newans->next=NULL;
 
-        return dummy.next;
+        return dummy->next;
+        
     }
 };
