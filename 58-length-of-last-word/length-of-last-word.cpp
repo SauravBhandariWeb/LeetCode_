@@ -2,11 +2,11 @@ class Solution {
 public:
     int lengthOfLastWord(string s) {
         stringstream sk(s);
-        string str;
-        string ans = "";
-        while(sk >> str) {
-            ans = str;
+        string temp;
+        vector<string>nums(1);
+        while (sk >> temp) { // extract each words into sk who make words
+           nums[0] = temp;
         }
-        return ans.size();
+    return nums[0].length();
     }
 };
