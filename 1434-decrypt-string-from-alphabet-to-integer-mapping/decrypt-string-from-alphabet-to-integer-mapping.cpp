@@ -1,23 +1,23 @@
 class Solution {
 public:
     string freqAlphabets(string s) {
-        int num = 10;
+ 
 
         map<string, char> m1;
 
-        for (char c = 'j'; c <= 'z'; c++) {
-            string str = to_string(num) + '#';
-            m1[str] = c;
+       int num = 1;
+
+        for (char c = 'a'; c <= 'z'; c++) {
+            string str = to_string(num);
+            if (c <= 'i') {
+                m1[str] = c;
+            } else {
+                m1[str+"#"] = c;
+            }
             num++;
         }
 
-        num = 1;
-
-        for (char c = 'a'; c <= 'i'; c++) {
-            string numchar = to_string(num);
-            m1[numchar] = c;
-            num++;
-        }
+       
 
         int n = s.length();
 
@@ -25,7 +25,7 @@ public:
 
         int jump = 0;
 
-        while (jump < n) {
+        while (jump < n) { // 0<
 
             if (jump + 2 < n && s[jump + 2] == '#') {
                 string str = s.substr(jump, 3);
