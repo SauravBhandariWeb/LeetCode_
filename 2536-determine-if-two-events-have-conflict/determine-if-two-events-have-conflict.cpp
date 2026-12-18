@@ -8,7 +8,7 @@ public:
                 if (isdigit(c))
                     num += c;
             }
-            // if(num.front()=='0') num.erase(0,1);
+            if(num.front()=='0') num.erase(0,1);
             nums.push_back(stoi(num));
         }
     }
