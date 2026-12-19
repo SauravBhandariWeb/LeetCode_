@@ -11,9 +11,7 @@ public:
             } else {
                 positiveCount++;
             }
-            ans = max(max(negativeCount, positiveCount), ans);
         }
-      
-        return ans;
+        return negativeCount>positiveCount? negativeCount:positiveCount;
     }
 };
