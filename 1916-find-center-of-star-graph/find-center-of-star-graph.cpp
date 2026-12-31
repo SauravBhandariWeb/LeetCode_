@@ -1,20 +1,22 @@
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        int row = edges.size();
-        unordered_map<int, int> m;
-        for(int i = 0; i < row; i++) {
-            for (int j = 0; j < edges[i].size(); j++) {
-                int ele = edges[i][j];
-                m[ele]++;
+
+        //count the freq into the edges  2d vector
+
+        unordered_map<int,int>m;
+
+        for(int i=0;i<edges.size();i++){
+            for(int j=0;j<edges[i].size();j++){
+                m[edges[i][j]]++;
             }
         }
-         for(int i = 0; i < row; i++) {
-            for (int j = 0; j < edges[i].size(); j++) {
-                int ele = edges[i][j];
-                if(m[ele]==row)return ele;
+
+         for(int i=0;i<edges.size();i++){
+            for(int j=0;j<edges[i].size();j++){
+               if(m[edges[i][j]]==edges.size()) return edges[i][j];
             }
         }
-    return 0;
+        return 0;
     }
 };
